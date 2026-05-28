@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEBTO DIGITAL — Páginas web para negocios reales</title>
+<meta name="description" content="Creamos páginas web profesionales para negocios locales. Diseño moderno, integración con WhatsApp y Google Maps. Cotiza ahora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f8f6;
+    --gray-50: #f4f4f2;
+    --gray-100: #e8e8e4;
+    --gray-200: #d0d0ca;
+    --gray-400: #9a9a92;
+    --gray-600: #5a5a54;
+    --gray-800: #2a2a26;
+    --black: #0e0e0c;
+    --blue: #1a6bff;
+    --blue-light: #e8f0ff;
+    --blue-dark: #0047cc;
+    --green-wa: #25D366;
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 40px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.10), 0 8px 20px rgba(0,0,0,0.06);
+    --shadow-xl: 0 40px 100px rgba(0,0,0,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50%       { transform: translateY(-12px) rotate(1deg); }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(1.3); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .anim-fade-up  { animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+  .anim-fade-in  { animation: fadeIn 0.6s ease both; }
+  .anim-scale-in { animation: scaleIn 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+  .delay-5 { animation-delay: 0.5s; }
+  .delay-6 { animation-delay: 0.6s; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 24px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--black);
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+  .nav-logo-dot {
+    width: 8px; height: 8px;
+    background: var(--blue);
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 400;
+    color: var(--gray-600); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta {
+    background: var(--green-wa);
+    color: var(--white) !important;
+    padding: 9px 20px;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    font-size: 0.875rem !important;
+    transition: all 0.2s !important;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-cta:hover { background: #1eb858 !important; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.35) !important; }
+  .nav-mobile-btn {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .nav-mobile-btn span {
+    display: block; width: 22px; height: 2px;
+    background: var(--black); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 24px 80px;
+    display: flex; align-items: center;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(26,107,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,107,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 500px;
+    background: radial-gradient(ellipse at center, rgba(26,107,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-light);
+    color: var(--blue);
+    border: 1px solid rgba(26,107,255,0.15);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 24px;
+    letter-spacing: 0.01em;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    animation: pulse-dot 1.5s ease-in-out infinite;
+  }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blue);
+  }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--gray-600);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 460px;
+  }
+  .hero-ctas {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--green-wa);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.45); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--gray-800);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 0.95rem; font-weight: 400;
+    text-decoration: none;
+    border: 1px solid var(--gray-200);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--gray-400); transform: translateY(-1px); }
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 44px;
+    padding-top: 36px;
+    border-top: 1px solid var(--gray-100);
+  }
+  .hero-stat strong {
+    display: block;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--black); letter-spacing: -0.03em;
+  }
+  .hero-stat span { font-size: 0.82rem; color: var(--gray-400); }
+
+  /* Mockup */
+  .hero-visual {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .mockup-browser {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    width: 100%;
+    max-width: 520px;
+    animation: floatSlow 5s ease-in-out infinite;
+    border: 1px solid var(--gray-100);
+  }
+  .mockup-bar {
+    background: var(--gray-50);
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .mockup-dots { display: flex; gap: 5px; }
+  .mockup-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .mockup-dot:nth-child(1) { background: #ff5f57; }
+  .mockup-dot:nth-child(2) { background: #febc2e; }
+  .mockup-dot:nth-child(3) { background: #28c840; }
+  .mockup-url {
+    flex: 1; background: var(--white); border-radius: 6px;
+    padding: 4px 10px; font-size: 0.7rem; color: var(--gray-400);
+    border: 1px solid var(--gray-100);
+  }
+  .mockup-content {
+    padding: 0;
+    min-height: 260px;
+    background: linear-gradient(135deg, #0e1a35 0%, #162040 60%, #1a2a50 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .mockup-hero-img {
+    padding: 24px 20px 12px;
+    display: flex; flex-direction: column; gap: 10px; flex: 1;
+  }
+  .mockup-tag {
+    background: rgba(26,107,255,0.2);
+    color: #7eb3ff;
+    border: 1px solid rgba(26,107,255,0.3);
+    border-radius: 100px;
+    padding: 3px 10px;
+    font-size: 0.62rem; font-weight: 500;
+    width: fit-content;
+  }
+  .mockup-h1 { 
+    width: 80%; height: 10px; background: rgba(255,255,255,0.85); border-radius: 4px; 
+  }
+  .mockup-h1-2 { 
+    width: 60%; height: 10px; background: rgba(255,255,255,0.6); border-radius: 4px; 
+  }
+  .mockup-p { 
+    width: 90%; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; 
+  }
+  .mockup-p-short { 
+    width: 65%; height: 7px; background: rgba(255,255,255,0.18); border-radius: 4px; 
+  }
+  .mockup-btn-row { display: flex; gap: 8px; margin-top: 4px; }
+  .mockup-btn-g {
+    background: var(--green-wa); color: white;
+    border-radius: 100px; padding: 5px 12px;
+    font-size: 0.62rem; font-weight: 500;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .mockup-btn-o {
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px; padding: 5px 12px;
+    font-size: 0.62rem;
+  }
+  .mockup-cards {
+    display: flex; gap: 8px; padding: 0 20px 20px; margin-top: auto;
+  }
+  .mockup-card {
+    flex: 1; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 10px 10px;
+  }
+  .mockup-icon { width: 18px; height: 18px; border-radius: 5px; background: rgba(26,107,255,0.4); margin-bottom: 6px; }
+  .mockup-card-t { width: 70%; height: 5px; background: rgba(255,255,255,0.5); border-radius: 3px; margin-bottom: 4px; }
+  .mockup-card-s { width: 90%; height: 4px; background: rgba(255,255,255,0.2); border-radius: 3px; }
+
+  .mockup-phone {
+    position: absolute;
+    bottom: -20px; right: -30px;
+    width: 120px;
+    background: var(--black);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border: 3px solid #1a1a1a;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+  .phone-notch {
+    background: #1a1a1a;
+    height: 16px;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .phone-notch-pill {
+    width: 40px; height: 6px;
+    background: #333; border-radius: 3px;
+  }
+  .phone-screen {
+    background: linear-gradient(135deg, #0e1a35, #162040);
+    min-height: 200px;
+    padding: 10px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .phone-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.3); }
+  .phone-bar-sm { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.15); width: 70%; }
+  .phone-wa {
+    margin-top: auto;
+    background: var(--green-wa);
+    border-radius: 100px;
+    padding: 7px 8px;
+    font-size: 0.55rem; font-weight: 600;
+    color: white; text-align: center;
+  }
+
+  /* ─── LOGOS BAND ─── */
+  .logos-band {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--gray-100);
+    padding: 20px 24px;
+    overflow: hidden;
+  }
+  .logos-track {
+    display: flex; gap: 48px; align-items: center;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .logos-track span {
+    font-size: 0.82rem; font-weight: 500; color: var(--gray-400);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logos-track span::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gray-200);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--blue); letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--blue); }
+  .section-sub {
+    font-size: 1rem; color: var(--gray-600); font-weight: 300;
+    max-width: 540px; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 64px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-label { justify-content: center; }
+  .section-header.center .section-sub { margin: 0 auto; }
+
+  /* ─── BENEFITS ─── */
+  .benefits-section { background: var(--white); }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .benefit-card {
+    background: var(--white);
+    padding: 36px 32px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--blue), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .benefit-card:hover::before { opacity: 1; }
+  .benefit-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .benefit-icon {
+    width: 48px; height: 48px;
+    background: var(--blue-light);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+  }
+  .benefit-title {
+    font-size: 1rem; font-weight: 600;
+    color: var(--black); margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .benefit-desc {
+    font-size: 0.875rem; color: var(--gray-600);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  /* ─── DEMOS ─── */
+  .demos-section { background: var(--gray-50); }
+  .demos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .demo-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
+    cursor: pointer;
+  }
+  .demo-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .demo-preview {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .demo-preview.dental {
+    background: linear-gradient(135deg, #0a2a4a 0%, #0d3a6a 100%);
+  }
+  .demo-preview.legal {
+    background: linear-gradient(135deg, #1a1208 0%, #2e1f0c 100%);
+  }
+  .demo-preview.resto {
+    background: linear-gradient(135deg, #1a0808 0%, #2e1010 100%);
+  }
+  .demo-preview.taller {
+    background: linear-gradient(135deg, #0e0e14 0%, #161620 100%);
+  }
+  .demo-inner {
+    padding: 20px;
+    display: flex; flex-direction: column; gap: 8px;
+    height: 100%;
+  }
+  .demo-logo-line { display: flex; align-items: center; gap: 8px; }
+  .demo-logo-sq { width: 28px; height: 28px; border-radius: 7px; }
+  .demo-logo-sq.dental { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+  .demo-logo-sq.legal  { background: linear-gradient(135deg, #d4a853, #b8860b); }
+  .demo-logo-sq.resto  { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .demo-logo-sq.taller { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .demo-logo-name { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+  .demo-nav-dots { display: flex; gap: 12px; margin-left: auto; }
+  .demo-nav-dot { font-size: 0.6rem; color: rgba(255,255,255,0.35); }
+  .demo-title-line { height: 9px; border-radius: 4px; background: rgba(255,255,255,0.85); width: 75%; }
+  .demo-title-line-2 { height: 9px; border-radius: 4px; background: rgba(255,255,255,0.5); width: 55%; }
+  .demo-desc-line { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.2); }
+  .demo-desc-line-sm { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.15); width: 80%; }
+  .demo-cta-line {
+    margin-top: auto;
+    height: 28px; border-radius: 100px;
+    width: 140px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 6px; font-size: 0.62rem; font-weight: 600; color: white;
+  }
+  .demo-cta-line.dental { background: #38bdf8; }
+  .demo-cta-line.legal  { background: #d4a853; }
+  .demo-cta-line.resto  { background: #ef4444; }
+  .demo-cta-line.taller { background: #f59e0b; }
+  .demo-info {
+    padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .demo-type {
+    font-size: 0.75rem; font-weight: 500; color: var(--blue);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .demo-name { font-size: 1rem; font-weight: 600; color: var(--black); }
+  .demo-arrow {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .demo-card:hover .demo-arrow {
+    background: var(--blue); border-color: var(--blue); color: white;
+    transform: rotate(45deg);
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section { background: var(--white); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+  .steps-line {
+    position: absolute; top: 40px; left: 10%; right: 10%;
+    height: 1px; background: var(--gray-100);
+    z-index: 0;
+  }
+  .step-card {
+    padding: 32px 24px;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .step-num {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--gray-100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 600; color: var(--blue);
+    margin: 0 auto 20px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+  .step-card:hover .step-num {
+    background: var(--blue); color: white; border-color: var(--blue);
+    box-shadow: 0 0 0 6px rgba(26,107,255,0.12);
+  }
+  .step-emoji { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+  .step-title {
+    font-size: 0.95rem; font-weight: 600; color: var(--black);
+    margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .step-desc { font-size: 0.825rem; color: var(--gray-600); font-weight: 300; line-height: 1.6; }
+
+  /* ─── PRICING ─── */
+  .pricing-section { background: var(--black); }
+  .pricing-section .section-label { color: #6b9fff; }
+  .pricing-section .section-label::before { background: #6b9fff; }
+  .pricing-section .section-title { color: var(--white); }
+  .pricing-section .section-sub { color: rgba(255,255,255,0.5); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .price-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .price-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+  .price-card.featured {
+    background: var(--blue);
+    border-color: var(--blue);
+    transform: scale(1.02);
+  }
+  .price-card.featured:hover { transform: scale(1.02) translateY(-4px); }
+  .price-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--green-wa);
+    color: white; font-size: 0.72rem; font-weight: 600;
+    padding: 4px 14px; border-radius: 100px;
+    white-space: nowrap;
+  }
+  .price-plan {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-bottom: 8px;
+  }
+  .price-card.featured .price-plan { color: rgba(255,255,255,0.8); }
+  .price-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem; color: white;
+    margin-bottom: 4px;
+  }
+  .price-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.4); margin-bottom: 24px; font-weight: 300; }
+  .price-card.featured .price-tagline { color: rgba(255,255,255,0.7); }
+  .price-amount {
+    font-size: 0.78rem; color: rgba(255,255,255,0.4);
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .price-card.featured .price-amount { color: rgba(255,255,255,0.7); border-bottom-color: rgba(255,255,255,0.2); }
+  .price-amount strong { font-size: 1rem; color: white; }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .price-features li {
+    font-size: 0.875rem; color: rgba(255,255,255,0.55);
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 300;
+  }
+  .price-card.featured .price-features li { color: rgba(255,255,255,0.85); }
+  .price-features li::before {
+    content: '✓';
+    width: 18px; height: 18px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; flex-shrink: 0;
+  }
+  .price-card.featured .price-features li::before { background: rgba(255,255,255,0.25); }
+  .btn-wa-white {
+    width: 100%; padding: 14px;
+    background: var(--green-wa);
+    color: white; border: none; cursor: pointer;
+    border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .btn-wa-white:hover { background: #1eb858; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+  .btn-outline-white {
+    width: 100%; padding: 14px;
+    background: transparent;
+    color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    border-radius: 100px;
+    font-size: 0.9rem; font-weight: 400;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.35); color: white; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-section { background: var(--gray-50); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .testi-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: all 0.3s;
+  }
+  .testi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .testi-stars { color: #f59e0b; font-size: 0.85rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testi-text {
+    font-size: 0.925rem; color: var(--gray-800);
+    line-height: 1.7; font-weight: 300;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 600; color: white;
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.875rem; font-weight: 600; color: var(--black); }
+  .testi-role { font-size: 0.78rem; color: var(--gray-400); }
+
+  /* ─── CTA FINAL ─── */
+  .cta-section {
+    background: var(--white);
+    padding: 80px 24px;
+  }
+  .cta-box {
+    max-width: 900px; margin: 0 auto;
+    background: linear-gradient(135deg, #0a1628 0%, #0e1e3a 50%, #0a1628 100%);
+    border-radius: var(--radius-xl);
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(26,107,255,0.12), transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(37,211,102,0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-box-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(37,211,102,0.12);
+    border: 1px solid rgba(37,211,102,0.2);
+    color: var(--green-wa);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .cta-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: white;
+    line-height: 1.15; letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .cta-title em { font-style: italic; color: #7eb3ff; }
+  .cta-sub {
+    font-size: 1rem; color: rgba(255,255,255,0.5);
+    font-weight: 300; margin-bottom: 36px;
+    line-height: 1.7;
+  }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-wa-big {
+    background: var(--green-wa);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 1rem; font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.25s;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+  }
+  .btn-wa-big:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(37,211,102,0.5); }
+  .cta-note {
+    margin-top: 20px; font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+  }
+  .cta-note span { color: rgba(255,255,255,0.5); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    padding: 60px 24px 32px;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 32px;
+  }
+  .footer-brand-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: white; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .footer-brand-dot { width: 7px; height: 7px; background: var(--blue); border-radius: 50%; }
+  .footer-brand-desc {
+    font-size: 0.85rem; line-height: 1.6; color: rgba(255,255,255,0.35); font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .footer-social { display: flex; gap: 10px; }
+  .footer-soc {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .footer-soc:hover { background: rgba(255,255,255,0.12); color: white; }
+  .footer-col-title {
+    font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.7);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 0.85rem; color: rgba(255,255,255,0.35);
+    text-decoration: none; font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+  .footer-wa-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--green-wa) !important;
+    font-weight: 500;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.7s cubic-bezier(0.22,1,0.36,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── WA FLOATING BTN ─── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 56px; height: 56px;
+    background: var(--green-wa);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.45);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+    animation: floatSlow 3s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.6); }
+  .wa-float svg { width: 26px; height: 26px; fill: white; }
+  .wa-pulse {
+    position: absolute; inset: -4px;
+    border-radius: 50%;
+    background: rgba(37,211,102,0.25);
+    animation: wa-pulse-ring 2s ease-out infinite;
+  }
+  @keyframes wa-pulse-ring {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { display: none; }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-line { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .nav-mobile-btn { display: flex; }
+    .hero { padding: 100px 20px 64px; }
+    .hero h1 { font-size: 2.4rem; }
+    section { padding: 72px 20px; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .demos-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .cta-box { padding: 48px 28px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WA FLOAT BTN -->
+<a href="https://wa.me/573163986287?text=Hola,%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" class="wa-float" aria-label="Escribir por WhatsApp">
+  <div class="wa-pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    WEBTO DIGITAL
+  </a>
+  <ul class="nav-links">
+    <li><a href="#beneficios">Servicios</a></li>
+    <li><a href="#demos">Demos</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="https://wa.me/573163986287?text=Hola,%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" class="nav-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Cotizar ahora
+    </a></li>
+  </ul>
+  <div class="nav-mobile-btn" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner container">
+    <div class="hero-content">
+      <div class="hero-badge anim-fade-up">
+        <div class="hero-badge-dot"></div>
+        Agencia digital para negocios locales
+      </div>
+      <h1 class="anim-fade-up delay-1">
+        Tu negocio merece<br>verse <em>profesional</em><br>en internet.
+      </h1>
+      <p class="hero-sub anim-fade-up delay-2">
+        Creamos páginas web modernas que ayudan a negocios locales a conseguir más clientes por WhatsApp. Diseño premium, entrega rápida.
+      </p>
+      <div class="hero-ctas anim-fade-up delay-3">
+        <a href="https://wa.me/573163986287?text=Hola,%20quiero%20cotizar%20mi%20p%C3%A1gina%20web" target="_blank" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Cotiza por WhatsApp
+        </a>
+        <a href="#demos" class="btn-secondary">
+          Ver ejemplos →
+        </a>
+      </div>
+      <div class="hero-stats anim-fade-up delay-4">
+        <div class="hero-stat">
+          <strong>48h</strong>
+          <span>Entrega rápida</span>
+        </div>
+        <div class="hero-stat">
+          <strong>+80</strong>
+          <span>Negocios activos</span>
+        </div>
+        <div class="hero-stat">
+          <strong>100%</strong>
+          <span>Responsive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOCKUP -->
+    <div class="hero-visual anim-scale-in delay-2">
+      <div class="mockup-browser">
+        <div class="mockup-bar">
+          <div class="mockup-dots">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+          </div>
+          <div class="mockup-url">webto.digital/tu-negocio</div>
+        </div>
+        <div class="mockup-content">
+          <div class="mockup-hero-img">
+            <div class="mockup-tag">Diseño premium ✦</div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+              <div class="mockup-h1"></div>
+              <div class="mockup-h1-2"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;margin-top:2px;">
+              <div class="mockup-p"></div>
+              <div class="mockup-p-short"></div>
+            </div>
+            <div class="mockup-btn-row">
+              <div class="mockup-btn-g">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+              </div>
+              <div class="mockup-btn-o">Ver servicios</div>
+            </div>
+          </div>
+          <div class="mockup-cards">
+            <div class="mockup-card">
+              <div class="mockup-icon"></div>
+              <div class="mockup-card-t"></div>
+              <div class="mockup-card-s"></div>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-icon" style="background:rgba(37,211,102,0.35)"></div>
+              <div class="mockup-card-t"></div>
+              <div class="mockup-card-s"></div>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-icon" style="background:rgba(245,158,11,0.35)"></div>
+              <div class="mockup-card-t"></div>
+              <div class="mockup-card-s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- phone overlay -->
+      <div class="mockup-phone">
+        <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+        <div class="phone-screen">
+          <div class="phone-bar" style="width:60%"></div>
+          <div class="phone-bar-sm"></div>
+          <div style="height:1px;background:rgba(255,255,255,0.06);margin:6px 0"></div>
+          <div class="phone-bar" style="width:80%;height:5px;background:rgba(255,255,255,0.15)"></div>
+          <div class="phone-bar-sm" style="width:50%"></div>
+          <div class="phone-bar-sm" style="width:80%"></div>
+          <div style="flex:1;min-height:40px"></div>
+          <div class="phone-wa">📱 Escribir por WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOGOS BAND ─── -->
+<div class="logos-band">
+  <div class="logos-track">
+    <span>Odontólogos</span>
+    <span>Abogados</span>
+    <span>Restaurantes</span>
+    <span>Peluquerías</span>
+    <span>Talleres</span>
+    <span>Pizzerías</span>
+    <span>Clínicas</span>
+    <span>Tiendas</span>
+    <span>Veterinarias</span>
+    <span>Gimnasios</span>
+    <!-- duplicados para loop infinito -->
+    <span>Odontólogos</span>
+    <span>Abogados</span>
+    <span>Restaurantes</span>
+    <span>Peluquerías</span>
+    <span>Talleres</span>
+    <span>Pizzerías</span>
+    <span>Clínicas</span>
+    <span>Tiendas</span>
+    <span>Veterinarias</span>
+    <span>Gimnasios</span>
+  </div>
+</div>
+
+<!-- ─── BENEFITS ─── -->
+<section class="benefits-section" id="beneficios">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label reveal">Lo que incluye tu web</div>
+      <h2 class="section-title reveal reveal-delay-1">Todo lo que necesitas<br>para <em>crecer online.</em></h2>
+      <p class="section-sub reveal reveal-delay-2">Páginas web completas con todo incluido: diseño, hosting, dominio e integración con WhatsApp desde el primer día.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-title">Entrega en 48 horas</div>
+        <div class="benefit-desc">Tu página web lista y publicada en tiempo récord. Sin esperas largas ni procesos complicados.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">✦</div>
+        <div class="benefit-title">Diseño premium</div>
+        <div class="benefit-desc">Diseños modernos y elegantes inspirados en las mejores marcas del mundo. Profesional desde el primer vistazo.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">📱</div>
+        <div class="benefit-title">100% Responsive</div>
+        <div class="benefit-desc">Se ve perfecto en celular, tableta y computador. El 70% de tus clientes llegan desde el móvil.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">💬</div>
+        <div class="benefit-title">Integración WhatsApp</div>
+        <div class="benefit-desc">Botón de WhatsApp integrado para que tus clientes te escriban directamente con un solo clic.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">📍</div>
+        <div class="benefit-title">SEO Local + Google Maps</div>
+        <div class="benefit-desc">Aparecer en Google cuando busquen tu negocio. Mapa integrado para que te encuentren fácilmente.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-icon">🛡️</div>
+        <div class="benefit-title">Hosting + Dominio incluido</div>
+        <div class="benefit-desc">Tu web publicada con dominio propio y hosting seguro. Todo en un solo pago sin sorpresas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DEMOS ─── -->
+<section class="demos-section" id="demos">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label reveal">Ejemplos reales</div>
+      <h2 class="section-title reveal reveal-delay-1">Páginas que <em>convierten</em><br>clientes cada día.</h2>
+      <p class="section-sub reveal reveal-delay-2">Diseños únicos para cada tipo de negocio. Modernos, claros y enfocados en resultados.</p>
+    </div>
+    <div class="demos-grid">
+
+      <div class="demo-card reveal">
+        <div class="demo-preview dental">
+          <div class="demo-inner">
+            <div class="demo-logo-line">
+              <div class="demo-logo-sq dental"></div>
+              <span class="demo-logo-name">Dental Studio</span>
+              <div class="demo-nav-dots">
+                <span class="demo-nav-dot">Inicio</span>
+                <span class="demo-nav-dot">Servicios</span>
+                <span class="demo-nav-dot">Contacto</span>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:7px;">
+              <div class="demo-title-line"></div>
+              <div class="demo-title-line-2"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
+              <div class="demo-desc-line"></div>
+              <div class="demo-desc-line-sm"></div>
+            </div>
+            <div class="demo-cta-line dental">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Pedir cita por WhatsApp
+            </div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div>
+            <div class="demo-type">Odontología</div>
+            <div class="demo-name">Consultorio dental</div>
+          </div>
+          <div class="demo-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="demo-card reveal reveal-delay-1">
+        <div class="demo-preview legal">
+          <div class="demo-inner">
+            <div class="demo-logo-line">
+              <div class="demo-logo-sq legal"></div>
+              <span class="demo-logo-name">García & Asociados</span>
+              <div class="demo-nav-dots">
+                <span class="demo-nav-dot">Inicio</span>
+                <span class="demo-nav-dot">Áreas</span>
+                <span class="demo-nav-dot">Contacto</span>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:7px;">
+              <div class="demo-title-line" style="background:rgba(212,168,83,0.8)"></div>
+              <div class="demo-title-line-2" style="background:rgba(212,168,83,0.5)"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
+              <div class="demo-desc-line"></div>
+              <div class="demo-desc-line-sm"></div>
+            </div>
+            <div class="demo-cta-line legal">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Consulta por WhatsApp
+            </div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div>
+            <div class="demo-type">Derecho</div>
+            <div class="demo-name">Bufete de abogados</div>
+          </div>
+          <div class="demo-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="demo-card reveal">
+        <div class="demo-preview resto">
+          <div class="demo-inner">
+            <div class="demo-logo-line">
+              <div class="demo-logo-sq resto"></div>
+              <span class="demo-logo-name">La Trattoria</span>
+              <div class="demo-nav-dots">
+                <span class="demo-nav-dot">Menú</span>
+                <span class="demo-nav-dot">Reservas</span>
+                <span class="demo-nav-dot">Ubicación</span>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:7px;">
+              <div class="demo-title-line" style="background:rgba(239,68,68,0.8)"></div>
+              <div class="demo-title-line-2" style="background:rgba(239,68,68,0.5)"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
+              <div class="demo-desc-line"></div>
+              <div class="demo-desc-line-sm"></div>
+            </div>
+            <div class="demo-cta-line resto">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Hacer pedido por WhatsApp
+            </div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div>
+            <div class="demo-type">Gastronomía</div>
+            <div class="demo-name">Restaurante / Pizzería</div>
+          </div>
+          <div class="demo-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="demo-card reveal reveal-delay-1">
+        <div class="demo-preview taller">
+          <div class="demo-inner">
+            <div class="demo-logo-line">
+              <div class="demo-logo-sq taller"></div>
+              <span class="demo-logo-name">TallerPro</span>
+              <div class="demo-nav-dots">
+                <span class="demo-nav-dot">Servicios</span>
+                <span class="demo-nav-dot">Cotizar</span>
+                <span class="demo-nav-dot">Ubicación</span>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:7px;">
+              <div class="demo-title-line" style="background:rgba(245,158,11,0.8)"></div>
+              <div class="demo-title-line-2" style="background:rgba(245,158,11,0.5)"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
+              <div class="demo-desc-line"></div>
+              <div class="demo-desc-line-sm"></div>
+            </div>
+            <div class="demo-cta-line taller">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Cotizar por WhatsApp
+            </div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div>
+            <div class="demo-type">Automotriz</div>
+            <div class="demo-name">Taller mecánico</div>
+          </div>
+          <div class="demo-arrow">→</div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="https://wa.me/573163986287?text=Hola,%20quiero%20ver%20m%C3%A1s%20ejemplos%20de%20p%C3%A1ginas%20web" target="_blank" class="btn-secondary reveal">
+        Ver más ejemplos →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how-section" id="proceso">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label reveal">El proceso</div>
+      <h2 class="section-title reveal reveal-delay-1">Simple, rápido<br>y <em>sin complicaciones.</em></h2>
+      <p class="section-sub reveal reveal-delay-2">4 pasos y tu negocio está online. Sin tecnicismos ni procesos largos.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="steps-line"></div>
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <span class="step-emoji">🔍</span>
+        <div class="step-title">Analizamos tu negocio</div>
+        <div class="step-desc">Conversamos por WhatsApp para entender tu negocio, tus clientes y lo que necesitas mostrar online.</div>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <span class="step-emoji">🎨</span>
+        <div class="step-title">Diseñamos tu web</div>
+        <div class="step-desc">Creamos un diseño único y moderno para tu negocio. Te mostramos el preview antes de publicar.</div>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <span class="step-emoji">🚀</span>
+        <div class="step-title">Publicamos tu sitio</div>
+        <div class="step-desc">Tu página web va online con dominio propio en menos de 48 horas. Lista para mostrar a tus clientes.</div>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <span class="step-emoji">📈</span>
+        <div class="step-title">Recibes más clientes</div>
+        <div class="step-desc">Tus clientes te encuentran en Google y te escriben por WhatsApp. Tu negocio crece en piloto automático.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section class="pricing-section" id="precios">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label reveal">Planes y precios</div>
+      <h2 class="section-title reveal reveal-delay-1">Invierte una vez,<br><em>gana siempre.</em></h2>
+      <p class="section-sub reveal reveal-delay-2">Precios claros, sin letras pequeñas ni cobros ocultos. Todo incluido.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <div class="price-plan">Starter</div>
+        <div class="price-name">Landing Express</div>
+        <div class="price-tagline">Ideal para empezar rápido</div>
+        <div class="price-amount">Desde <strong>Consultar precio</strong> pago único</div>
+        <ul class="price-features">
+          <li>1 página landing profesional</li>
+          <li>Diseño moderno responsive</li>
+          <li>Botón WhatsApp integrado</li>
+          <li>Google Maps incluido</li>
+          <li>Dominio .com por 1 año</li>
+          <li>Hosting incluido 1 año</li>
+          <li>Entrega en 48 horas</li>
+        </ul>
+        <a href="https://wa.me/573163986287?text=Hola,%20me%20interesa%20el%20plan%20Landing%20Express" target="_blank" class="btn-outline-white">Cotizar por WhatsApp</a>
+      </div>
+
+      <div class="price-card featured reveal reveal-delay-1">
+        <div class="price-badge">⭐ Más popular</div>
+        <div class="price-plan">Pro</div>
+        <div class="price-name">Web Corporativa</div>
+        <div class="price-tagline">Para negocios que quieren crecer</div>
+        <div class="price-amount">Desde <strong>Consultar precio</strong> pago único</div>
+        <ul class="price-features">
+          <li>Hasta 5 páginas completas</li>
+          <li>Diseño premium exclusivo</li>
+          <li>WhatsApp + formulario contacto</li>
+          <li>Google Maps + reseñas</li>
+          <li>SEO local optimizado</li>
+          <li>Dominio + Hosting 1 año</li>
+          <li>Certificado SSL incluido</li>
+          <li>Entrega en 72 horas</li>
+          <li>1 mes de soporte gratuito</li>
+        </ul>
+        <a href="https://wa.me/573163986287?text=Hola,%20me%20interesa%20el%20plan%20Web%20Corporativa" target="_blank" class="btn-wa-white">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Quiero este plan
+        </a>
+      </div>
+
+      <div class="price-card reveal reveal-delay-2">
+        <div class="price-plan">Elite</div>
+        <div class="price-name">Todo Incluido</div>
+        <div class="price-tagline">La solución completa para tu negocio</div>
+        <div class="price-amount">Desde <strong>Consultar precio</strong> pago único</div>
+        <ul class="price-features">
+          <li>Web completa + blog</li>
+          <li>Diseño premium + branding</li>
+          <li>WhatsApp Business integrado</li>
+          <li>SEO local avanzado</li>
+          <li>Google Analytics + Maps</li>
+          <li>Dominio + Hosting 2 años</li>
+          <li>Mantenimiento 6 meses</li>
+          <li>Soporte prioritario</li>
+          <li>Actualizaciones incluidas</li>
+        </ul>
+        <a href="https://wa.me/573163986287?text=Hola,%20me%20interesa%20el%20plan%20Todo%20Incluido" target="_blank" class="btn-outline-white">Cotizar por WhatsApp</a>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin-top:24px;font-size:0.82rem;color:rgba(255,255,255,0.3);" class="reveal">
+      ¿No sabes cuál elegir? <a href="https://wa.me/573163986287?text=Hola,%20no%20s%C3%A9%20qu%C3%A9%20plan%20elegir,%20%C2%BFme%20ayudas?" target="_blank" style="color:#6b9fff;text-decoration:none;">Te asesoramos gratis por WhatsApp →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label reveal">Testimonios</div>
+      <h2 class="section-title reveal reveal-delay-1">Negocios que ya están<br><em>creciendo online.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Antes nadie nos encontraba en Google. Con WEBTO DIGITAL nos hicieron la web en 2 días y ahora recibimos clientes todos los días por WhatsApp. ¡Increíble!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#38bdf8,#0ea5e9)">C</div>
+          <div>
+            <div class="testi-name">Dra. Carolina Mejía</div>
+            <div class="testi-role">Odontóloga · Barranquilla</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Pensé que una página web era complicada y cara. Con ellos fue súper fácil, me explicaron todo y mi restaurante ya aparece en Google Maps. Los recomiendo."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#ef4444,#dc2626)">R</div>
+          <div>
+            <div class="testi-name">Ricardo Torres</div>
+            <div class="testi-role">Dueño de restaurante · Cartagena</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"El diseño quedó profesional y moderno. Mis clientes me dicen que mi página es mejor que la de negocios grandes. En 48 horas estaba publicada. Vale la pena."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#d4a853,#b8860b)">A</div>
+          <div>
+            <div class="testi-name">Abogado Andrés Peña</div>
+            <div class="testi-role">Consultor jurídico · Bogotá</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Mi taller ahora tiene presencia digital como los grandes. Los clientes me llegan directo por WhatsApp desde la página. La inversión se pagó el primer mes."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">J</div>
+          <div>
+            <div class="testi-name">Jorge Hernández</div>
+            <div class="testi-role">Taller mecánico · Medellín</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Excelente servicio y atención. Me ayudaron a elegir el plan correcto para mi peluquería y el resultado fue mejor de lo esperado. 100% recomendados."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#a855f7,#9333ea)">V</div>
+          <div>
+            <div class="testi-name">Valentina Ríos</div>
+            <div class="testi-role">Estilista · Cali</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Nunca pensé que iba a tener una página tan bonita para mi pizzería. Ahora los clientes ven el menú online y nos escriben. Las ventas subieron bastante."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">M</div>
+          <div>
+            <div class="testi-name">Miguel Castro</div>
+            <div class="testi-role">Pizzería La Romana · Bucaramanga</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ─── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-box-grid"></div>
+      <div class="cta-inner">
+        <div class="cta-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Respuesta en minutos
+        </div>
+        <h2 class="cta-title">
+          ¿Listo para que tu negocio<br>se vea <em>profesional online?</em>
+        </h2>
+        <p class="cta-sub">
+          Escríbenos ahora y recibe tu cotización en minutos.<br>Sin compromiso, sin tecnicismos.
+        </p>
+        <div class="cta-btns">
+          <a href="https://wa.me/573163986287?text=Hola,%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" class="btn-wa-big">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Cotizar por WhatsApp ahora
+          </a>
+        </div>
+        <p class="cta-note">Sin costo. Sin compromiso. <span>Respuesta inmediata.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">
+          <div class="footer-brand-dot"></div>
+          WEBTO DIGITAL
+        </div>
+        <p class="footer-brand-desc">
+          Agencia digital especializada en crear páginas web profesionales para negocios locales. Diseño premium, entrega rápida, resultados reales.
+        </p>
+        <div class="footer-social">
+          <a href="https://wa.me/573163986287" target="_blank" class="footer-soc" title="WhatsApp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="#" class="footer-soc" title="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="#" class="footer-soc" title="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <ul class="footer-links">
+          <li><a href="#demos">Landing Pages</a></li>
+          <li><a href="#demos">Páginas Corporativas</a></li>
+          <li><a href="#demos">Integración WhatsApp</a></li>
+          <li><a href="#demos">Google Maps + SEO</a></li>
+          <li><a href="#demos">Mantenimiento web</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Para quién</div>
+        <ul class="footer-links">
+          <li><a href="#">Odontólogos</a></li>
+          <li><a href="#">Abogados</a></li>
+          <li><a href="#">Restaurantes</a></li>
+          <li><a href="#">Talleres</a></li>
+          <li><a href="#">Peluquerías</a></li>
+          <li><a href="#">Otros negocios</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li>
+            <a href="https://wa.me/573163986287" target="_blank" class="footer-wa-link">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              +57 316 398 6287
+            </a>
+          </li>
+          <li><a href="mailto:hola@webto.digital">hola@webto.digital</a></li>
+          <li><a href="#">Colombia</a></li>
+          <li><a href="#precios">Ver planes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 WEBTO DIGITAL. Todos los derechos reservados.</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos</a>
+        <a href="https://wa.me/573163986287" target="_blank" class="footer-wa-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 20) {
+    nav.style.boxShadow = '0 1px 24px rgba(0,0,0,0.08)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+
+// Demo cards: click to WhatsApp
+document.querySelectorAll('.demo-card').forEach(card => {
+  card.addEventListener('click', () => {
+    window.open('https://wa.me/573163986287?text=Hola,%20vi%20un%20ejemplo%20de%20p%C3%A1gina%20web%20y%20me%20interesa%20algo%20similar', '_blank');
+  });
+});
+</script>
+</body>
+</html>
